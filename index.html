@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Feri · Birthday | Game Dev & IT</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060c);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.8rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* animated grid overlay (tech + game dev vibe) */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(45, 212, 191, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(45, 212, 191, 0.08) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridShift 20s linear infinite;
+        }
+
+        @keyframes gridShift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(48px, 48px); }
+        }
+
+        /* floating orbs (pro glow) */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb1 {
+            width: 40vw;
+            height: 40vw;
+            background: #2dd4bf;
+            top: -15vh;
+            right: -10vw;
+            animation: floatGlow 18s infinite alternate ease-in-out;
+        }
+        .orb2 {
+            width: 35vw;
+            height: 35vw;
+            background: #facc15;
+            bottom: -20vh;
+            left: -15vw;
+            opacity: 0.2;
+            animation: floatGlow2 22s infinite alternate;
+        }
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            100% { transform: translate(40px, 30px) scale(1.2); opacity: 0.35; }
+        }
+        @keyframes floatGlow2 {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.15; }
+            100% { transform: translate(-30px, -40px) scale(1.3); opacity: 0.3; }
+        }
+
+        /* main card premium dark aesthetic */
+        .premium-card {
+            max-width: 860px;
+            width: 100%;
+            background: rgba(12, 18, 34, 0.68);
+            backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(45, 212, 191, 0.2) inset;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(250, 204, 21, 0.5);
+            box-shadow: 0 35px 55px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(250, 204, 21, 0.3) inset;
+        }
+
+        /* header with animated shine */
+        .card-header {
+            background: linear-gradient(145deg, rgba(15, 25, 45, 0.9), rgba(7, 12, 24, 0.95));
+            padding: 2.2rem 2rem 1.8rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(45, 212, 191, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, rgba(0,0,0,0) 70%);
+            animation: rotateGlow 12s infinite linear;
+            pointer-events: none;
+        }
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .avatar-ring {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.6rem;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4), 0 0 0 3px #2dd4bf, 0 0 0 6px rgba(250,204,21,0.3);
+            transition: all 0.3s;
+            animation: avatarPulse 2.5s infinite alternate;
+        }
+        @keyframes avatarPulse {
+            0% { box-shadow: 0 0 0 3px #2dd4bf, 0 0 0 6px rgba(250,204,21,0.2); transform: scale(1);}
+            100% { box-shadow: 0 0 0 4px #facc15, 0 0 0 10px rgba(45,212,191,0.3); transform: scale(1.02);}
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFF3C9, #FFD966, #2dd4bf);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .badge-dev {
+            background: rgba(15, 25, 45, 0.8);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            font-family: 'Fira Code', monospace;
+            color: #7ee0dd;
+            border: 1px solid #2dd4bf;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 0.9rem;
+        }
+
+        /* content area */
+        .card-body {
+            padding: 2.2rem 2rem 1.8rem;
+        }
+
+        .story-card {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 2rem;
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid #facc15;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+        }
+        .story-card p {
+            font-size: 1.02rem;
+            line-height: 1.55;
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+        }
+        .story-card i {
+            color: #facc15;
+            margin-right: 8px;
+        }
+        .highlight {
+            color: #fcd34d;
+            font-weight: 600;
+            background: rgba(250,204,21,0.12);
+            padding: 0 5px;
+            border-radius: 8px;
+        }
+
+        /* code snippet pro */
+        .code-widget {
+            background: #01050f;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin: 1.8rem 0;
+            border: 1px solid #2dd4bf40;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+            transition: all 0.2s;
+        }
+        .code-widget pre {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: #b9c7d9;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .code-key { color: #7dd3fc; }
+        .code-str { color: #a3e635; }
+        .code-func { color: #facc15; }
+        .code-num { color: #f472b6; }
+
+        .wish-glow {
+            background: linear-gradient(125deg, rgba(45,212,191,0.1), rgba(250,204,21,0.05));
+            border-radius: 2rem;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.8rem 0 1rem;
+            border: 1px solid rgba(250,204,21,0.4);
+            backdrop-filter: blur(4px);
+        }
+        .wish-text-big {
+            font-size: 1.45rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #FFE6B0, #FFB347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .signature {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.6rem;
+            padding-top: 1rem;
+            border-top: 1px solid #2dd4bf30;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .btn-pro {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1.5px solid #2dd4bf;
+            color: #facc15;
+            padding: 0.7rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(8px);
+        }
+        .btn-pro:hover {
+            background: #facc15;
+            color: #0a0f1e;
+            border-color: #facc15;
+            transform: scale(1.02);
+            box-shadow: 0 0 12px #facc15;
+        }
+
+        footer {
+            background: rgba(3, 6, 14, 0.8);
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.7rem;
+            color: #5b6e8c;
+            font-family: monospace;
+        }
+
+        @media (max-width: 580px) {
+            .premium-card { border-radius: 2rem; }
+            h1 { font-size: 2.2rem; }
+            .card-body { padding: 1.5rem; }
+            .story-card p { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="grid-overlay"></div>
+<div class="glow-orb orb1"></div>
+<div class="glow-orb orb2"></div>
+
+<div class="premium-card">
+    <div class="card-header">
+        <div class="avatar-ring">
+            🎮⚡
+        </div>
+        <h1>Happy Birthday, <span style="background: linear-gradient(135deg,#FFD966,#FFB347,#2dd4bf); background-clip:text; -webkit-background-clip:text; color:transparent;">Feri</span>!</h1>
+        <div class="badge-dev">
+            <i class="fas fa-microchip"></i> IT Engineer · <i class="fas fa-gamepad"></i> Solo Game Dev <i class="fas fa-crown"></i>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="story-card">
+            <p><i class="fas fa-laptop-code"></i> From the very first semester of <span class="highlight">Teknik Informatika</span> — debugging until dawn, sharing one PC, and crushing database projects together — we’ve been brothers by code.</p>
+            <p><i class="fas fa-rocket"></i> Now you’re a <span class="highlight">full-time IT pro</span> AND a <span class="highlight">solo game developer</span>. That’s not just cool — that’s legendary. Every mechanic you design, every pixel you place, it’s pure passion.</p>
+            <p><i class="fas fa-trophy"></i> Keep building your dream games, Feri. The world needs more creators like you. Today, we celebrate YOU — your grind, your talent, and your friendship.</p>
+        </div>
+
+        <!-- premium code block -->
+        <div class="code-widget">
+            <pre>
+<span class="code-key">// birthday_tribute.feri (game dev style)</span>
+<span class="code-key">const</span> feriLegacy = {
+    name: <span class="code-str">"Feri"</span>,
+    roles: [<span class="code-str">"IT Engineer"</span>, <span class="code-str">"Indie Game Creator"</span>],
+    traits: [<span class="code-str">"fearless coder"</span>, <span class="code-str">"creative soul"</span>, <span class="code-str">"true friend"</span>],
+    projectCount: <span class="code-num">"+++"</span>
+};
+
+<span class="code-key">function</span> <span class="code-func">levelUpBirthday</span>(buddy) {
+    console.log(<span class="code-str">`🎂✨ Happy ${buddy.name}'s Day! ✨🎂`</span>);
+    console.log(<span class="code-str">`May your commits be clean, your games go viral, and your joy be infinite.`</span>);
+    <span class="code-key">return</span> <span class="code-str">"⭐ Best friend forever in code & life ⭐"</span>;
+}
+
+levelUpBirthday(feriLegacy);
+            </pre>
+        </div>
+
+        <div class="wish-glow">
+            <div class="wish-text-big">
+                🕹️ HAPPY BIRTHDAY, FERI! 🎂
+            </div>
+            <div style="font-size: 2rem; margin: 12px 0;">🎈🎮✨</div>
+            <p style="color:#cbd5e6; font-weight: 500;">Stay inspired, stay unstoppable. Your solo dev journey is just getting started. Cheers to more game jams, late night talks, and success!</p>
+        </div>
+
+        <div class="signature">
+            <span><i class="fab fa-github"></i> deployed with passion</span>
+            <span><strong style="color:#facc15;">from your best friend (your name)</strong> ❤️</span>
+        </div>
+
+        <div style="text-align: center; margin-top: 28px;">
+            <button id="epicBtn" class="btn-pro"><i class="fas fa-gem"></i>  drop a special effect  <i class="fas fa-sparkle"></i></button>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-terminal"></i>  solo game dev energy · built for Feri ·  <i class="fas fa-code-branch"></i>  keep leveling up
+    </footer>
+</div>
+
+<canvas id="proConfetti" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1000;"></canvas>
+
+<script>
+    (function() {
+        const canvas = document.getElementById('proConfetti');
+        let ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let animFrame = null;
+        let active = false;
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        function createProParticle(x, y, isExplosive = false) {
+            const palette = ['#FACC15', '#FFB347', '#2DD4BF', '#F472B6', '#A3E635', '#F87171', '#C084FC', '#38BDF8'];
+            return {
+                x: x !== undefined ? x : random(0, width),
+                y: y !== undefined ? y : random(0, height * 0.6),
+                size: random(5, 14),
+                color: palette[Math.floor(Math.random() * palette.length)],
+                velX: random(isExplosive ? -5 : -3, isExplosive ? 5 : 3),
+                velY: random(isExplosive ? -10 : -6, isExplosive ? -2 : -3),
+                gravity: 0.2,
+                alpha: 1,
+                rotation: random(0, 360),
+                spin: random(-0.03, 0.03),
+                shape: Math.random() > 0.7 ? 'star' : 'rect'
+            };
+        }
+
+        function drawConfettiPro() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                if (p.shape === 'star') {
+                    // simple star-like square with extra spark
+                    ctx.fillRect(-p.size/2.5, -p.size/2.5, p.size/1.8, p.size/1.8);
+                    ctx.fillStyle = '#FFE484';
+                    ctx.fillRect(-p.size/5, -p.size/5, p.size/2.5, p.size/2.5);
+                } else {
+                    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                }
+                ctx.restore();
+
+                p.x += p.velX;
+                p.y += p.velY;
+                p.velY += p.gravity;
+                p.rotation += p.spin;
+                p.alpha -= 0.006;
+
+                if (p.y > height + 80 || p.x < -80 || p.x > width + 80 || p.alpha <= 0.02) {
+                    particles.splice(i,1);
+                    i--;
+                }
+            }
+            if (particles.length === 0 && active === true) {
+                cancelAnimationFrame(animFrame);
+                active = false;
+                animFrame = null;
+            } else if (particles.length > 0) {
+                animFrame = requestAnimationFrame(drawConfettiPro);
+            }
+        }
+
+        function burstEpic(fromX = null, fromY = null) {
+            if (!active) {
+                active = true;
+                particles = [];
+            }
+            let count = fromX !== null ? 110 : 150;
+            for (let i = 0; i < count; i++) {
+                let x, y;
+                if (fromX !== null && fromY !== null) {
+                    x = fromX + random(-40, 40);
+                    y = fromY + random(-40, 40);
+                } else {
+                    x = random(0, width);
+                    y = random(0, height * 0.5);
+                }
+                particles.push(createProParticle(x, y, fromX !== null));
+            }
+            if (!animFrame) {
+                animFrame = requestAnimationFrame(drawConfettiPro);
+            }
+        }
+
+        // initial entrance burst (birthday vibe)
+        setTimeout(() => {
+            burstEpic();
+            setTimeout(() => {
+                if (particles.length > 60) return;
+            }, 2000);
+        }, 300);
+
+        // button with extra flair + particle boom
+        const epicBtn = document.getElementById('epicBtn');
+        if (epicBtn) {
+            epicBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const rect = epicBtn.getBoundingClientRect();
+                const x = rect.left + rect.width/2;
+                const y = rect.top + rect.height/2;
+                burstEpic(x, y);
+                // double wave
+                setTimeout(() => {
+                    burstEpic(x + 15, y - 10);
+                }, 60);
+                // temp text change
+                const original = epicBtn.innerHTML;
+                epicBtn.innerHTML = '<i class="fas fa-bolt"></i>  CELEBRATION MODE! 🎆';
+                setTimeout(() => {
+                    epicBtn.innerHTML = original;
+                }, 1500);
+            });
+        }
+
+        // console love
+        console.log("%c🎂✨ HAPPY BIRTHDAY FERI — SOLO GAME DEV LEGEND ✨🎂", "color: #facc15; font-size: 14px; font-weight: bold; background: #0a0f1e; padding: 4px 8px; border-radius: 12px;");
+        console.log("%cfrom your best friend: keep building epic games and stay iconic 🔥", "color: #2dd4bf; font-size: 12px;");
+    })();
+</script>
+</body>
+</html>
